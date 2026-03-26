@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>穹狼科创 - 销售考核</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo img {
+            max-height: 80px;
+            max-width: 200px;
+            object-fit: contain;
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fff;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            transition: border-color 0.3s;
+        }
+        .question:hover {
+            border-color: #667eea;
+        }
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .question-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .score-tag {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: auto;
+            font-weight: 500;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .homework-section {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        .homework-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e65100;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .homework-title::before {
+            content: "📋";
+            margin-right: 10px;
+        }
+        .homework-content {
+            color: #5d4037;
+            line-height: 1.8;
+        }
+        .homework-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .homework-content li {
+            margin-bottom: 8px;
+        }
+        .score-info {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .score-info h3 {
+            color: #1565c0;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .score-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="qonnwolf.png" alt="穹狼科创">
+        </div>
+        <h1>穹狼科创销售月度考核</h1>
+        <p class="subtitle">课程规划师——AI专业知识测试</p>
+
+        <div class="score-info">
+            <h3>📊 得分规则</h3>
+            <div class="score-breakdown">
+                <div class="score-item">
+                    <span>问答题（4题）</span>
+                    <strong>60分</strong>
+                </div>
+                <div class="score-item">
+                    <span>朋友圈作业</span>
+                    <strong>40分</strong>
+                </div>
+                <div class="score-item">
+                    <span>总分</span>
+                    <strong>100分</strong>
+                </div>
+            </div>
+        </div>
+
+        <form id="examForm">
+            <div class="info-section">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="campus">所属校区 *</label>
+                        <select id="campus" name="campus" required>
+                            <option value="">请选择校区</option>
+                            <option value="顺碧校区">顺碧校区</option>
+                            <option value="北滘校区">北滘校区</option>
+                            <option value="陈村校区">陈村校区</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">姓名 *</label>
+                        <select id="name" name="name" required>
+                            <option value="">请选择姓名</option>
+                            <option value="Jenny(肖佳妮)">Jenny(肖佳妮)</option>
+                            <option value="小谢(谢学良)">小谢(谢学良)</option>
+                            <option value="艾伦(谢镇豪)">艾伦(谢镇豪)</option>
+                            <option value="米可(韦楚榕)">米可(韦楚榕)</option>
+                            <option value="塔塔(李军达)">塔塔(李军达)</option>
+                            <option value="月月(卢泳琪)">月月(卢泳琪)</option>
+                            <option value="Betty(刘茜)">Betty(刘茜)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <div class="question-number">1</div>
+                    <div class="question-title">请简述穹狼科创三年课程体系的内容</div>
+                    <span class="score-tag">15分</span>
+                </div>
+                <textarea name="q1" placeholder="请分别说明：
+第一年教什么？
+第二年教什么？
+第三年教什么？" required></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <div class="question-number">2</div>
+                    <div class="question-title">家长顾虑："这不就是让孩子对着AI聊天吗？我孩子'和AI聊天做视频'，三年后拿什么和人家学C++冲信奥的比？"</div>
+                    <span class="score-tag">15分</span>
+                </div>
+                <textarea name="q2" placeholder="请给出你的专业回应..." required></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <div class="question-number">3</div>
+                    <div class="question-title">家长质疑："和在家用AI有什么区别？我自己就会用DeepSeek，为什么要一年花一两万来你这里？"</div>
+                    <span class="score-tag">15分</span>
+                </div>
+                <textarea name="q3" placeholder="请给出你的专业回应..." required></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <div class="question-number">4</div>
+                    <div class="question-title">家长担忧："AI变化太快了，你们去年教飞书和扣子，今年就全删了。教育最重要的是稳定性和系统性，一年一个花样怎么保证？"</div>
+                    <span class="score-tag">15分</span>
+                </div>
+                <textarea name="q4" placeholder="请给出你的专业回应..." required></textarea>
+            </div>
+
+            <div class="homework-section">
+                <div class="homework-title">本周作业（40分）</div>
+                <div class="homework-content">
+                    <p><strong>作业内容：</strong>接下来的一周，课程规划师需自行发布关于AI的朋友圈</p>
+                    <ul>
+                        <li>发布1条朋友圈：<strong>+10分</strong></li>
+                        <li>发布2条朋友圈：<strong>+20分</strong></li>
+                        <li>发布3条朋友圈：<strong>+30分</strong></li>
+                        <li>发布4条及以上朋友圈：<strong>+40分（满分）</strong></li>
+                    </ul>
+                    <p style="margin-top: 12px; font-size: 14px; color: #8d6e63;">
+                        💡 提示：朋友圈内容可以是AI行业动态、课程案例分享、学员作品展示、AI工具推荐等
+                    </p>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">提交答卷</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('examForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = {
+                id: Date.now(),
+                campus: formData.get('campus'),
+                name: formData.get('name'),
+                q1: formData.get('q1'),
+                q2: formData.get('q2'),
+                q3: formData.get('q3'),
+                q4: formData.get('q4'),
+                submitTime: new Date().toLocaleString('zh-CN'),
+                scores: {
+                    q1: null,
+                    q2: null,
+                    q3: null,
+                    q4: null,
+                    homework: null
+                },
+                totalScore: null,
+                status: 'pending'
+            };
+
+            // 保存到localStorage
+            let submissions = JSON.parse(localStorage.getItem('examSubmissions') || '[]');
+            submissions.push(data);
+            localStorage.setItem('examSubmissions', JSON.stringify(submissions));
+
+            alert('✅ 提交成功！');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
